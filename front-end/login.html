@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration & Login System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        fadeIn: 'fadeIn 0.4s ease forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-[#0b0f19] text-white font-['Inter'] min-h-screen flex justify-center items-center overflow-hidden relative">
+
+    <main
+        class="w-full max-w-[450px] p-10 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[24px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] relative z-10">
+        <div class="flex bg-black/20 rounded-xl p-1.5 mb-[30px] relative">
+            <button
+                class="flex-1 bg-transparent border-none font-medium py-3 cursor-pointer rounded-lg transition-all duration-300 z-[2] text-white bg-white/10 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] text-[0.9rem]"
+                id="btn-login" onclick="switchForm('login')">Admin Login</button>
+            <button
+                class="flex-1 bg-transparent border-none font-medium py-3 cursor-pointer rounded-lg transition-all duration-300 z-[2] text-[#a0aabf] text-[0.9rem]"
+                id="btn-attendance" onclick="switchForm('attendance')">Manual Attendance</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" class="block animate-fadeIn">
+            <h2 class="text-[1.8rem] font-semibold mb-2 tracking-[-0.025em]">Welcome Back</h2>
+            <p class="text-[#a0aabf] text-[0.9rem] mb-6 leading-relaxed">Enter your credentials to access the system.
+            </p>
+
+            <div class="relative mb-5 group input-group">
+                <input type="text" id="login-student-id"
+                    class="peer w-full bg-white/[0.03] border border-white/[0.15] rounded-xl p-4 text-base text-white outline-none transition-all duration-200 focus:border-[#4f46e5] focus:bg-black/20 focus:shadow-[0_0_0_2px_rgba(79,70,229,0.2)]"
+                    required>
+                <label for="login-student-id"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 text-[#a0aabf] text-base pointer-events-none transition-all duration-200 flex items-center bg-transparent px-1 peer-focus:top-0 peer-focus:text-[0.75rem] peer-focus:text-white peer-focus:bg-[#0b0f19] peer-focus:px-2 group-[.has-value]:top-0 group-[.has-value]:text-[0.75rem] group-[.has-value]:text-white group-[.has-value]:bg-[#0b0f19] group-[.has-value]:px-2">
+                    <span
+                        class="text-[#4f46e5] mr-[6px] font-bold opacity-0 transition-opacity duration-200 peer-focus:opacity-100 group-[.has-value]:opacity-100">|</span>
+                    Student ID / Role ID
+                </label>
+            </div>
+
+            <div class="relative mb-5 group input-group">
+                <input type="password" id="login-password"
+                    class="peer w-full bg-white/[0.03] border border-white/[0.15] rounded-xl p-4 text-base text-white outline-none transition-all duration-200 focus:border-[#4f46e5] focus:bg-black/20 focus:shadow-[0_0_0_2px_rgba(79,70,229,0.2)]"
+                    required>
+                <label for="login-password"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 text-[#a0aabf] text-base pointer-events-none transition-all duration-200 flex items-center bg-transparent px-1 peer-focus:top-0 peer-focus:text-[0.75rem] peer-focus:text-white peer-focus:bg-[#0b0f19] peer-focus:px-2 group-[.has-value]:top-0 group-[.has-value]:text-[0.75rem] group-[.has-value]:text-white group-[.has-value]:bg-[#0b0f19] group-[.has-value]:px-2">
+                    <span
+                        class="text-[#4f46e5] mr-[6px] font-bold opacity-0 transition-opacity duration-200 peer-focus:opacity-100 group-[.has-value]:opacity-100">|</span>
+                    Password
+                </label>
+            </div>
+
+            <div class="mb-8 text-center">
+                <p class="text-[0.95rem] text-[#a0aabf] font-normal tracking-wide">Enter your Officer credentials to
+                    continue</p>
+            </div>
+
+            <!-- Role selector removed (Officer Only) -->
+            <input type="hidden" name="login-role" value="officer" id="login-role-hidden">
+
+            <button type="submit"
+                class="w-full bg-[#4f46e5] text-white border-none rounded-xl p-4 text-base font-semibold cursor-pointer transition-all duration-300 mt-2.5 hover:bg-[#4338ca] hover:-translate-y-[2px] hover:shadow-[0_10px_15px_-3px_rgba(79,70,229,0.4)] active:translate-y-0"
+                id="submit-login">Sign In</button>
+        </form>
+
+        <!-- Registration form has been moved to the Admin Management Panel -->
+
+        <!-- MANUAL ATTENDANCE FORM -->
+        <form id="form-attendance" class="hidden opacity-0 translate-y-[10px] animate-fadeIn">
+            <h2 class="text-[1.8rem] font-semibold mb-2 tracking-[-0.025em]">Manual Attendance</h2>
+            <p class="text-[#a0aabf] text-[0.9rem] mb-6 leading-relaxed">Record attendance manually for active events.
+            </p>
+
+            <div class="grid grid-cols-1 gap-4 mb-5">
+                <div class="relative group input-group has-value">
+                    <select id="att-event"
+                        class="peer w-full bg-white/[0.03] border border-white/[0.15] rounded-xl p-4 text-base text-white outline-none transition-all duration-200 focus:border-[#4f46e5] focus:bg-black/20 focus:shadow-[0_0_0_2px_rgba(79,70,229,0.2)] appearance-none"
+                        required>
+                        <option value="" disabled selected class="bg-[#0b0f19] text-gray-400">Select Event...</option>
+                        <option value="1" class="bg-[#0b0f19]">Tech Horizon (Active)</option>
+                        <option value="2" class="bg-[#0b0f19]">Web Dev Bootcamp</option>
+                    </select>
+                    <label for="att-event"
+                        class="absolute left-4 top-0 -translate-y-1/2 text-white text-[0.75rem] pointer-events-none transition-all duration-200 flex items-center bg-[#0b0f19] px-2">
+                        <span class="text-[#4f46e5] mr-[6px] font-bold">|</span>
+                        Event
+                    </label>
+                    <i
+                        class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-[#a0aabf] pointer-events-none text-sm"></i>
+                </div>
+            </div>
+
+            <div class="flex gap-4 mb-5">
+                <label class="flex-1 relative cursor-pointer group">
+                    <input type="radio" name="att-type" value="in" class="peer sr-only" checked>
+                    <div
+                        class="w-full bg-white/[0.03] border border-white/[0.15] rounded-xl py-3 text-center text-[#a0aabf] transition-all duration-200 peer-checked:bg-emerald-500/20 peer-checked:border-emerald-500 peer-checked:text-emerald-400 font-medium">
+                        Time In
+                    </div>
+                </label>
+                <label class="flex-1 relative cursor-pointer group">
+                    <input type="radio" name="att-type" value="out" class="peer sr-only">
+                    <div
+                        class="w-full bg-white/[0.03] border border-white/[0.15] rounded-xl py-3 text-center text-[#a0aabf] transition-all duration-200 peer-checked:bg-rose-500/20 peer-checked:border-rose-500 peer-checked:text-rose-400 font-medium">
+                        Time Out
+                    </div>
+                </label>
+            </div>
+
+            <div class="relative mb-5 group input-group">
+                <input type="text" id="att-studentid"
+                    class="peer w-full bg-white/[0.03] border border-primary rounded-xl p-4 text-base text-white outline-none transition-all duration-200 focus:bg-black/20 focus:shadow-[0_0_0_2px_rgba(79,70,229,0.2)] placeholder-transparent focus:placeholder-[#a0aabf]"
+                    placeholder="Enter ID to auto-fill" required autocomplete="off">
+                <label for="att-studentid"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 text-[#a0aabf] text-base pointer-events-none transition-all duration-200 flex items-center bg-transparent px-1 peer-focus:top-0 peer-focus:text-[0.75rem] peer-focus:text-white peer-focus:bg-[#0b0f19] peer-focus:px-2 group-[.has-value]:top-0 group-[.has-value]:text-[0.75rem] group-[.has-value]:text-white group-[.has-value]:bg-[#0b0f19] group-[.has-value]:px-2">
+                    <span
+                        class="text-[#4f46e5] mr-[6px] font-bold opacity-0 transition-opacity duration-200 peer-focus:opacity-100 group-[.has-value]:opacity-100">|</span>
+                    Student Number
+                </label>
+                <div id="att-loading" class="absolute right-4 top-1/2 -translate-y-1/2 hidden">
+                    <i class="fa-solid fa-spinner fa-spin text-primary"></i>
+                </div>
+            </div>
+
+            <!-- Auto-filled Information Display (Read-Only) -->
+            <div id="att-student-info"
+                class="hidden animate-fadeIn bg-black/20 p-4 rounded-xl border border-white/10 mb-5 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-primary/80"></div>
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-semibold text-lg" id="att-display-name">Placeholder Name</h3>
+                    <span class="text-xs bg-white/10 px-2 py-1 rounded text-[#a0aabf]"
+                        id="att-display-time">--:--</span>
+                </div>
+                <div class="grid grid-cols-2 gap-y-2 text-[0.85rem] text-[#a0aabf]">
+                    <div><span class="opacity-60">College:</span> <span class="text-white"
+                            id="att-display-college">--</span></div>
+                    <div><span class="opacity-60">Course:</span> <span class="text-white"
+                            id="att-display-course">--</span></div>
+                    <div><span class="opacity-60">Year:</span> <span class="text-white" id="att-display-year">--</span>
+                    </div>
+                    <div><span class="opacity-60">Section:</span> <span class="text-white"
+                            id="att-display-section">--</span></div>
+                </div>
+            </div>
+
+            <button type="submit" disabled id="submit-attendance"
+                class="w-full bg-[#4f46e5] text-white border-none rounded-xl p-4 text-base font-semibold cursor-pointer transition-all duration-300 hover:bg-[#4338ca] hover:-translate-y-[2px] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:bg-[#4f46e5]">
+                <i class="fa-solid fa-check-circle mr-2"></i> Submit Attendance
+            </button>
+        </form>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
